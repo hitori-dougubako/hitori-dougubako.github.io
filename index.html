@@ -25,6 +25,7 @@
   .work{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
   .work h3{font-size:16px;margin:0 0 6px}
   .work p{margin:0;color:var(--sub);font-size:14px}
+  .work img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:0 0 10px}
   .tag{display:inline-block;font-size:12px;background:#e8f2ef;color:var(--main);border-radius:4px;padding:1px 8px;margin:6px 6px 0 0}
   a{color:var(--main)}
   .note{color:var(--sub);font-size:14px}
@@ -101,6 +102,20 @@
         <span class="tag">GAS</span><span class="tag">Googleフォーム</span><span class="tag">試作品</span>
         <p><a href="https://github.com/hitori-dougubako/prototypes/tree/main/gas-form-notify">コードを見る</a></p>
       </div>
+      <div class="work">
+        <img src="images/invoice-pdf.png" alt="請求書PDFを一括で作成する見本（ダミーデータ）" width="1220" height="1240" loading="lazy">
+        <h3>スプレッドシートから請求書PDFを一括作成（GAS）</h3>
+        <p>請求データから取引先ごとにA4の請求書PDFを作り、ドライブに保存。金額はシートの式で計算。1回30件まで、それ以上は続きから作成。テスト25件合格、30件・50件の試験とPDFの金額を手計算で確認。</p>
+        <span class="tag">GAS</span><span class="tag">請求書</span><span class="tag">見本</span>
+        <p><a href="https://github.com/hitori-dougubako/prototypes/tree/main/gas-invoice-pdf">コードとテスト結果を見る</a></p>
+      </div>
+      <div class="work">
+        <img src="images/ai-inquiry-sort.png" alt="問い合わせを生成AIで仕分ける見本（ダミーデータ）" width="1220" height="1240" loading="lazy">
+        <h3>問い合わせを生成AIで仕分け、返信の下書き（GAS）</h3>
+        <p>問い合わせの種類・急ぎかどうかをAIで判定し、返信の下書きをシートに入力。見本の正解率は種類7/8・急ぎ6/8。下書きは人が確認してから使う前提。1時間ごとの自動実行と、急ぎだけの通知も可能。</p>
+        <span class="tag">GAS</span><span class="tag">生成AI</span><span class="tag">見本</span>
+        <p><a href="https://github.com/hitori-dougubako/prototypes/tree/main/gas-ai-inquiry-sort">コードとテスト結果を見る</a></p>
+      </div>
     </div>
   </section>
 
@@ -120,6 +135,7 @@
     <p>ご依頼は、ココナラ・クラウドワークス・ランサーズのメッセージからお願いしています。オンラインの打ち合わせ（ビデオ・音声）にも対応します。</p>
     <ul>
       <li><a href="https://coconala.com/blogs/6412291">ココナラのブログ</a></li>
+      <li><a href="https://www.lancers.jp/profile/yuzuyuzu_yandn1126725">ランサーズのプロフィール</a></li>
       <li><a href="https://github.com/hitori-dougubako">GitHub（試作品のコード）</a></li>
     </ul>
   </section>
