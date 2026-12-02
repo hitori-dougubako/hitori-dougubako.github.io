@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>注文CSVの月別集計ツール（無料）｜ネットショップの売上合計と注文数を月ごとに</title>
+<meta name="description" content="ネットショップ（BASE・Shopify・楽天など）の注文CSVを読み込み、月ごとの売上合計と注文数を集計します。1つの注文が何行にも分かれていても注文数は1件、キャンセルは除けます。結果はCSVで保存可能。無料・登録不要、ファイルは外部に送信されません。">
+<link rel="stylesheet" href="../css/tools.css">
+</head>
+<body>
+<header>
+  <a href="../">← 無料ツールの一覧</a>
+  <h1>注文CSVの月別集計</h1>
+  <p>注文CSVから、月ごとの売上合計と注文数を表にします。</p>
+</header>
+<main>
+  <p class="privacy">選んだファイルや入力内容は、このページの外に送信されません。集計は、お使いのブラウザの中だけで行います。</p>
+
+  <section class="card">
+    <h2>1. 注文CSVを選ぶ</h2>
+    <input type="file" id="file" accept=".csv,.txt,text/csv">
+    <p id="info" class="note">Shift_JIS・UTF-8（BOMあり・なし）は自動で判別します。</p>
+  </section>
+
+  <section class="card">
+    <h2>2. 列を選ぶ</h2>
+    <div class="grid">
+      <div><label for="dateCol">日付の列</label><select id="dateCol" disabled></select></div>
+      <div><label for="amountCol">金額の列（1行ごとの金額）</label><select id="amountCol" disabled></select></div>
+      <div><label for="idCol">注文番号の列</label><select id="idCol" disabled></select></div>
+      <div><label for="statusCol">状態の列（キャンセルを除くとき）</label><select id="statusCol" disabled></select></div>
+    </div>
+    <div class="mt">
+      <label for="words">キャンセルとして除く言葉（「、」で区切ると複数）</label>
+      <input type="text" id="words" value="キャンセル">
+    </div>
+    <ul class="note">
+      <li>同じ注文番号の行は、同じ月の中では注文1件として数えます。金額は全部の行を足します。</li>
+      <li>状態の列に指定の言葉が入っている注文は、同じ注文番号の他の行もまとめて除きます。</li>
+      <li>日付が空欄の行は、同じ注文番号の前の行の日付を使います。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>3. 集計結果</h2>
+    <div id="summary" class="note">ファイルを選ぶと、ここに表示されます。</div>
+    <div class="table-wrap"><table id="result"></table></div>
+    <div id="skipped"></div>
+    <div class="row-actions"><button type="button" id="save" disabled>結果をCSVで保存</button></div>
+  </section>
+
+  <p class="service">毎月の集計をスプレッドシートやExcelで自動にしたいときは：<a href="https://coconala.com/blogs/6412291/854328">Shopifyの注文CSVを月別・商品別に集計する（ココナラのブログ）</a></p>
+</main>
+<footer>ひとり事業の道具箱が作成（AI：Claude／Claude Codeを使って作成し、テストで動作を確認）<br><a href="../../">ひとり事業の道具箱のトップへ</a></footer>
+<script src="../js/csvlib.js"></script>
+<script src="../js/monthly.js"></script>
+<script src="../js/order-monthly-page.js"></script>
+</body>
+</html>

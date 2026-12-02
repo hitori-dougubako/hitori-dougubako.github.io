@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>CSVの文字化けを直す無料ツール｜Shift_JIS・UTF-8を自動判別、Excelで開けるCSVに変換・列の抜き出し</title>
+<meta name="description" content="Excelで開くと文字化けするCSVを、ブラウザだけで直します。Shift_JIS・UTF-8（BOMあり・なし）を自動で判別して表示し、必要な列だけを残して、Excelで文字化けしないUTF-8（BOM付き）のCSVとして保存できます。無料・登録不要、ファイルは外部に送信されません。">
+<link rel="stylesheet" href="../css/tools.css">
+</head>
+<body>
+<header>
+  <a href="../">← 無料ツールの一覧</a>
+  <h1>CSVの文字化け直しと列の抜き出し</h1>
+  <p>文字化けするCSVを読み込んで、必要な列だけをExcelで開けるCSVにします。</p>
+</header>
+<main>
+  <p class="privacy">選んだファイルや入力内容は、このページの外に送信されません。読み込みも変換も、お使いのブラウザの中だけで行います。</p>
+
+  <section class="card">
+    <h2>1. CSVファイルを選ぶ</h2>
+    <input type="file" id="file" accept=".csv,.txt,text/csv">
+    <div class="grid mt">
+      <div>
+        <label for="enc">文字コード</label>
+        <select id="enc">
+          <option value="auto" selected>自動で判別する</option>
+          <option value="shift_jis">Shift_JIS（Windowsで作ったCSVに多い）</option>
+          <option value="utf-8">UTF-8</option>
+        </select>
+      </div>
+    </div>
+    <p id="info" class="note"></p>
+  </section>
+
+  <section class="card">
+    <h2>2. 残す列を選ぶ</h2>
+    <div id="cols" class="cols"><span class="note">ファイルを選ぶと、ここに列の名前が出ます。</span></div>
+    <div class="row-actions">
+      <button type="button" class="sub" id="all" disabled>すべて選ぶ</button>
+      <button type="button" class="sub" id="none" disabled>すべて外す</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. 中身を確かめて保存する</h2>
+    <p class="note" id="previewNote">最初の50行を表示します。</p>
+    <div class="table-wrap"><table id="preview"></table></div>
+    <div class="row-actions">
+      <button type="button" id="save" disabled>Excelで開けるCSVとして保存</button>
+    </div>
+    <p class="note">保存するCSVは「UTF-8（BOM付き）」です。Excelでダブルクリックして開いても文字化けしません。「00123」のような先頭の0も、CSVの中ではそのまま残ります（Excelで開くと0が消えることがあるので、その場合はExcelの「データ」→「テキストまたはCSVから」で開いてください）。</p>
+  </section>
+
+  <p class="service">注文CSVの集計を毎月の作業から無くしたいときは：<a href="https://coconala.com/blogs/6412291/858562">注文CSVの集計で注文数・送料を数えすぎない式（ココナラのブログ）</a></p>
+</main>
+<footer>ひとり事業の道具箱が作成（AI：Claude／Claude Codeを使って作成し、テストで動作を確認）<br><a href="../../">ひとり事業の道具箱のトップへ</a></footer>
+<script src="../js/csvlib.js"></script>
+<script src="../js/csv-fix-page.js"></script>
+</body>
+</html>

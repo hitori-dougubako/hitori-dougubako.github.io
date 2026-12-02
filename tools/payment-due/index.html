@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>支払期限の計算ツール（無料）｜月末締め翌月末払い・土日祝日は前営業日に</title>
+<meta name="description" content="請求日（納品日）と「月末締め翌月末払い」「20日締め翌月10日払い」などの条件から、支払期限の日付を計算します。土日・祝日・年末年始は前営業日／翌営業日に動かせます。無料・登録不要、入力内容は外部に送信されません。">
+<link rel="stylesheet" href="../css/tools.css">
+</head>
+<body>
+<header>
+  <a href="../">← 無料ツールの一覧</a>
+  <h1>支払期限の計算</h1>
+  <p>請求日と支払条件（締め日・支払日）から、支払期限の日付を出します。</p>
+</header>
+<main>
+  <p class="privacy">入力内容はこのページの外に送信されません。計算は、お使いのブラウザの中だけで行います。</p>
+
+  <section class="card">
+    <h2>条件を入れる</h2>
+    <div class="grid">
+      <div>
+        <label for="base">請求日（または納品日）</label>
+        <input type="date" id="base">
+      </div>
+      <div>
+        <label for="closing">締め日</label>
+        <select id="closing">
+          <option value="end" selected>月末締め</option>
+          <option value="5">5日締め</option>
+          <option value="10">10日締め</option>
+          <option value="15">15日締め</option>
+          <option value="20">20日締め</option>
+          <option value="25">25日締め</option>
+        </select>
+      </div>
+      <div>
+        <label for="offset">支払う月</label>
+        <select id="offset">
+          <option value="0">当月（締めた月）</option>
+          <option value="1" selected>翌月</option>
+          <option value="2">翌々月</option>
+          <option value="3">3か月後</option>
+        </select>
+      </div>
+      <div>
+        <label for="payday">支払日</label>
+        <select id="payday">
+          <option value="end" selected>月末</option>
+          <option value="5">5日</option>
+          <option value="10">10日</option>
+          <option value="15">15日</option>
+          <option value="20">20日</option>
+          <option value="25">25日</option>
+        </select>
+      </div>
+      <div>
+        <label for="adjust">支払日が土日・祝日のとき</label>
+        <select id="adjust">
+          <option value="before" selected>前の営業日にする</option>
+          <option value="after">次の営業日にする</option>
+          <option value="none">そのまま</option>
+        </select>
+      </div>
+    </div>
+    <p class="mt"><label class="check"><input type="checkbox" id="yearend" checked> 年末年始（12月31日〜1月3日）も休みとして扱う（銀行の休みに合わせる）</label></p>
+  </section>
+
+  <section class="card result" aria-live="polite">
+    <h2>支払期限</h2>
+    <div id="out"><p class="note">請求日を入れると、ここに表示されます。</p></div>
+  </section>
+
+  <section class="card">
+    <h2>使い方と注意</h2>
+    <ul class="note">
+      <li>例：「月末締め翌月末払い」は、締め日＝月末締め、支払う月＝翌月、支払日＝月末 を選びます。</li>
+      <li>請求日が締め日より後のときは、次の月の締めになります（例：20日締めで21日の請求なら、翌月20日締め）。</li>
+      <li>支払日がその月に無い日（例：4月31日）のときは、その月の末日にします。</li>
+      <li>祝日は、内閣府の「国民の祝日」CSV（<span id="hrange">2026〜2027年</span>分）を使っています。この範囲の外の祝日は考えていません。</li>
+      <li>実際の支払期限は、取引先との契約書・発注書の決まりを確かめてください。このツールは目安です。</li>
+    </ul>
+    <p class="note">祝日の出典：内閣府「国民の祝日について」の祝日CSV（syukujitsu.csv）から2026年・2027年分を取り出して同梱（2026年12月2日取得）。</p>
+  </section>
+
+  <p class="service">請求書の作成もまとめて自動にしたいときは：<a href="https://coconala.com/services/4528542">スプレッドシートから請求書PDFを一括作成（ココナラ）</a></p>
+</main>
+<footer>ひとり事業の道具箱が作成（AI：Claude／Claude Codeを使って作成し、テストで動作を確認）<br><a href="../../">ひとり事業の道具箱のトップへ</a></footer>
+<script src="../js/paydue.js"></script>
+<script src="../js/payment-due-page.js"></script>
+</body>
+</html>
